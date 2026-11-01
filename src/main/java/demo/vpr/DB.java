@@ -1,0 +1,1 @@
+package demo.vpr; import java.sql.*; public class DB { public static Connection get() throws SQLException { String url=System.getenv().getOrDefault("DB_URL","jdbc:oracle:thin:@localhost:1521/XEPDB1"); return DriverManager.getConnection(url,System.getenv().getOrDefault("DB_USER","vpr"),System.getenv().getOrDefault("DB_PASSWORD","vprpass")); } }

@@ -1,0 +1,4 @@
+-- Run as SYSTEM; replace password as appropriate
+CREATE USER vpr IDENTIFIED BY vprpass;
+GRANT CONNECT, RESOURCE TO vpr;
+GRANT CREATE VIEW, CREATE PROCEDURE, CREATE TRIGGER TO vpr;
