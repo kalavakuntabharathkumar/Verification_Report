@@ -1,0 +1,4 @@
+CREATE OR REPLACE PROCEDURE log_change(p_entity VARCHAR2,p_id NUMBER,p_action VARCHAR2,p_details VARCHAR2) AS BEGIN INSERT INTO audit_log(entity,entity_id,action,details) VALUES(p_entity,p_id,p_action,p_details); END; /
+CREATE OR REPLACE PROCEDURE coverage_summary(p_total OUT NUMBER,p_covered OUT NUMBER) AS BEGIN SELECT COUNT(*) INTO p_total FROM requirement; SELECT COUNT(DISTINCT requirement_id) INTO p_covered FROM requirement_case; END; /
+CREATE OR REPLACE TRIGGER req_audit AFTER INSERT OR UPDATE ON requirement FOR EACH ROW BEGIN log_change('REQUIREMENT',:NEW.requirement_id,'UPSERT',:NEW.code); END; /
+CREATE OR REPLACE VIEW requirement_coverage AS SELECT r.requirement_id,r.code,r.title,COUNT(rc.case_id) case_count,CASE WHEN COUNT(rc.case_id)>0 THEN 'Covered' ELSE 'Uncovered' END coverage FROM requirement r LEFT JOIN requirement_case rc ON rc.requirement_id=r.requirement_id GROUP BY r.requirement_id,r.code,r.title;
