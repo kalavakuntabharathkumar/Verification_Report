@@ -1,0 +1,1 @@
+<%@ page contentType="text/html;charset=UTF-8" %><h1>Database error</h1><p><%=request.getAttribute("error")%></p><p>Check DB_URL and credentials, and run the SQL setup.</p>

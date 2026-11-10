@@ -1,0 +1,9 @@
+@startuml
+class Requirement {id; code; title; priority}
+class TestCase {id; code; title; expectedResult}
+class TestRequest {id; code; requester; status}
+class VerificationReport {id; result; notes; testedOn}
+Requirement "*" -- "*" TestCase : traceability
+TestRequest "1" -- "*" VerificationReport
+TestCase "1" -- "*" VerificationReport
+@enduml

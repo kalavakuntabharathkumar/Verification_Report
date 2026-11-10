@@ -1,0 +1,7 @@
+@startuml
+actor Reviewer
+Reviewer -> DashboardServlet: GET /vpr
+DashboardServlet -> DB: query coverage view
+DB --> DashboardServlet: requirement rows
+DashboardServlet --> Reviewer: JSP dashboard
+@enduml
