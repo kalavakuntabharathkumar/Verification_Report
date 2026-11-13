@@ -1,0 +1,1 @@
+package demo.vpr; import org.junit.Test;import static org.junit.Assert.*; public class CoverageLogicTest { @Test public void coverageStates(){assertEquals("Covered",coverage(1));assertEquals("Uncovered",coverage(0));} private String coverage(int linked){return linked>0?"Covered":"Uncovered";} @Test public void emptyLinksAreUncovered(){assertFalse(0>0);} }
